@@ -6,56 +6,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#5a1716">
+  <meta name="theme-color" content="#2f0a0d">
 
   <meta name="description" content="A royal wedding invitation celebrating Payal Sinha and Neeraj Kumar Sinha on 24 January 2027 in Gaya, Bihar.">
 
-  <title>Payal & Neeraj | शुभ विवाह</title>
+  <title>Payal &amp; Neeraj | शुभ विवाह</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
     rel="stylesheet"
   >
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
+
+  <noscript>
+    <style>
+      .reveal-screen { display: none; }
+    </style>
+  </noscript>
 </head>
 
 <body>
 
-  <!-- ROYAL INVITATION REVEAL -->
+  <!-- ================================================
+       SHARED ARTWORK (Ganesh ji line art + mandala)
+       Drawn once here, reused wherever needed with <use>.
+  ================================================= -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <defs>
+
+      <!-- GANESH JI -->
+      <symbol id="ganesha-art" viewBox="0 0 400 420">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+          <!-- Halo -->
+          <circle cx="200" cy="205" r="192" stroke-dasharray="2 8"></circle>
+          <circle cx="200" cy="205" r="178"></circle>
+
+          <!-- Crown -->
+          <path d="M146 114 L156 76 L178 94 L200 40 L222 94 L244 76 L254 114 Z"></path>
+          <path d="M150 114 Q200 98 250 114"></path>
+          <circle cx="200" cy="72" r="6"></circle>
+          <circle cx="200" cy="104" r="4"></circle>
+          <circle cx="166" cy="96" r="3"></circle>
+          <circle cx="234" cy="96" r="3"></circle>
+
+          <!-- Ears -->
+          <path d="M152 126 C96 98 50 142 68 210 C80 254 128 260 156 216" fill="currentColor" fill-opacity="0.08"></path>
+          <path d="M148 142 C108 130 82 162 92 204 C100 234 128 234 146 206"></path>
+          <path d="M248 126 C304 98 350 142 332 210 C320 254 272 260 244 216" fill="currentColor" fill-opacity="0.08"></path>
+          <path d="M252 142 C292 130 318 162 308 204 C300 234 272 234 254 206"></path>
+
+          <!-- Face -->
+          <path d="M152 114 C140 152 144 192 164 222"></path>
+          <path d="M248 114 C260 152 256 192 236 222"></path>
+
+          <!-- Tilak -->
+          <path d="M200 114 L200 138"></path>
+          <path d="M186 124 Q200 112 214 124"></path>
+
+          <!-- Eyes -->
+          <path d="M170 160 Q182 150 194 160"></path>
+          <path d="M206 160 Q218 150 230 160"></path>
+          <circle cx="182" cy="162" r="2" fill="currentColor"></circle>
+          <circle cx="218" cy="162" r="2" fill="currentColor"></circle>
+
+          <!-- Trunk -->
+          <path d="M200 168 C194 226 198 270 220 298 C240 322 272 310 262 282 C258 270 246 274 250 286" stroke-width="26" stroke-opacity="0.35"></path>
+          <path d="M200 176 C196 232 202 270 222 296"></path>
+          <path d="M184 220 Q200 226 216 220"></path>
+          <path d="M186 248 Q202 254 218 248"></path>
+
+          <!-- Tusk -->
+          <path d="M228 196 C252 202 260 224 250 242"></path>
+
+          <!-- Shoulders and necklace -->
+          <path d="M92 404 C100 344 140 306 176 298"></path>
+          <path d="M308 404 C300 344 260 306 224 298"></path>
+          <path d="M146 322 Q200 372 254 322"></path>
+          <circle cx="200" cy="350" r="5"></circle>
+
+        </g>
+      </symbol>
+
+      <!-- MANDALA -->
+      <symbol id="mandala-art" viewBox="0 0 400 400">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="200" cy="200" r="196"></circle>
+          <circle cx="200" cy="200" r="168" stroke-dasharray="3 7"></circle>
+          <circle cx="200" cy="200" r="104"></circle>
+          <ellipse cx="200" cy="124" rx="16" ry="48"></ellipse>
+          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(30 200 200)"></ellipse>
+          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(60 200 200)"></ellipse>
+          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(90 200 200)"></ellipse>
+          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(120 200 200)"></ellipse>
+          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(150 200 200)"></ellipse>
+          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(180 200 200)"></ellipse>
+          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(210 200 200)"></ellipse>
+          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(240 200 200)"></ellipse>
+          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(270 200 200)"></ellipse>
+          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(300 200 200)"></ellipse>
+          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(330 200 200)"></ellipse>
+        </g>
+      </symbol>
+
+    </defs>
+  </svg>
+
+  <!-- ================================================
+       ROYAL INVITATION REVEAL
+  ================================================= -->
   <div class="reveal-screen" id="revealScreen">
+
+    <div class="door door-left"></div>
+    <div class="door door-right"></div>
+
     <div class="reveal-card">
 
-      <div class="reveal-symbol">ॐ</div>
+      <svg class="reveal-art" aria-hidden="true">
+        <use href="#ganesha-art" width="100%" height="100%"></use>
+      </svg>
 
-      <p>YOU ARE CORDIALLY INVITED</p>
+      <div class="reveal-content">
 
-      <h1>
-        Payal <span>&</span> Neeraj
-      </h1>
+        <div class="reveal-symbol">ॐ</div>
 
-      <div class="reveal-divider">
-        ✧ ❧ ✧
+        <p class="reveal-kicker">With the blessings of Shri Ganesh</p>
+
+        <h1>
+          Payal <span>&amp;</span> Neeraj
+        </h1>
+
+        <div class="reveal-divider">✧ ❧ ✧</div>
+
+        <p class="reveal-hindi">शुभ विवाह</p>
+
+        <button id="openInvitation" type="button">
+          Open your invitation
+        </button>
+
+        <small>24 January 2027, Gaya</small>
+
       </div>
 
-      <p class="reveal-hindi">
-        शुभ विवाह
-      </p>
-
-      <button id="openInvitation" type="button">
-        OPEN YOUR INVITATION ✨
-      </button>
-
-      <small>
-        24 JANUARY 2027 · GAYA
-      </small>
-
     </div>
+
   </div>
 
   <!-- CONFETTI CANVAS -->
@@ -64,7 +163,12 @@
   <!-- BACKGROUND TEXTURE -->
   <div class="grain"></div>
 
-  <!-- NAVIGATION -->
+  <!-- SCROLL PROGRESS -->
+  <div class="progress" id="progressBar"></div>
+
+  <!-- ================================================
+       NAVIGATION
+  ================================================= -->
   <nav class="topbar">
 
     <a class="monogram" href="#home">
@@ -72,9 +176,11 @@
     </a>
 
     <div class="navlinks">
-      <a href="#story">Our Invitation</a>
-      <a href="#details">The Celebration</a>
+      <a href="#story">Invitation</a>
+      <a href="#details">Celebration</a>
+      <a href="#programme">Programme</a>
       <a href="#venue">Venue</a>
+      <a href="#blessings">Blessings</a>
     </div>
 
     <button
@@ -91,33 +197,39 @@
 
   <main>
 
-    <!-- HERO SECTION -->
+    <!-- ================================================
+         HERO
+    ================================================= -->
     <section class="hero" id="home">
 
-      <div class="hero-glow"></div>
-
-      <div class="hero-kicker">
-        A CELEBRATION OF LOVE & FOREVER
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <svg class="mandala">
+          <use href="#mandala-art" width="100%" height="100%"></use>
+        </svg>
+        <svg class="ganesha-bg">
+          <use href="#ganesha-art" width="100%" height="100%"></use>
+        </svg>
       </div>
+
+      <div class="hero-dust" aria-hidden="true"></div>
+
+      <p class="hero-kicker">A celebration of love and forever</p>
 
       <div class="ornament">
         ❧ <span>श्री गणेशाय नमः</span> ❧
       </div>
 
-      <div class="ganesha">
-        ॐ
-      </div>
+      <div class="om">ॐ</div>
 
-      <p class="hindi-title">
-        शुभ विवाह
-      </p>
+      <p class="hindi-title gold-text">शुभ विवाह</p>
 
       <div class="fine-line">
         <i></i> ✧ <i></i>
       </div>
 
-      <h1>
-        Payal <em>&</em> Neeraj
+      <h1 class="gold-text">
+        Payal <em>&amp;</em> Neeraj
       </h1>
 
       <p class="names-hindi">
@@ -129,116 +241,174 @@
         With the blessings of our families, we invite you to celebrate our union.
       </p>
 
+      <p class="hero-date">Sunday, 24 January 2027 &nbsp;|&nbsp; Gaya, Bihar</p>
+
       <a class="scroll-cue" href="#story">
-        SCROLL TO EXPLORE
+        Scroll to explore
         <span>↓</span>
       </a>
 
     </section>
 
-    <!-- INVITATION STORY -->
+    <!-- ================================================
+         INVITATION STORY
+    ================================================= -->
     <section class="intro section" id="story">
 
-      <div class="section-label">
-        WITH THE BLESSINGS OF THE ALMIGHTY
-      </div>
+      <p class="section-label">With the blessings of the Almighty</p>
 
-      <div class="lotus">
-        ❀
-      </div>
+      <div class="lotus">❀</div>
 
       <h2>
         A beautiful beginning,<br>
         <i>a forever to cherish.</i>
       </h2>
 
-      <p>
-        As we step into a new chapter of togetherness,
-        your presence and blessings will make our celebration
-        even more special. Join us as two families come together
-        in love, laughter and tradition.
+      <p class="lead">
+        As we step into a new chapter of togetherness, your presence and
+        blessings will make our celebration even more special. Join us as
+        two families come together in love, laughter and tradition.
       </p>
 
-      <div class="signature">
-        सादर आमंत्रित
-      </div>
+      <div class="signature">सादर आमंत्रित</div>
 
     </section>
 
-    <!-- WEDDING DATE AND TIME -->
+    <!-- ================================================
+         WEDDING DATE AND TIME
+    ================================================= -->
     <section class="invite-card section" id="details">
 
-      <div class="section-label">
-        SAVE THE DATE
-      </div>
+      <svg class="section-art" aria-hidden="true">
+        <use href="#ganesha-art" width="100%" height="100%"></use>
+      </svg>
+
+      <p class="section-label">Save the date</p>
 
       <div class="card-frame">
 
-        <div class="card-top">
-          ✧ &nbsp; THE WEDDING CELEBRATION &nbsp; ✧
-        </div>
+        <div class="card-top">✧ &nbsp; The wedding celebration &nbsp; ✧</div>
 
-        <div class="date-day">
-          SUNDAY
-        </div>
+        <div class="date-day">Sunday</div>
 
         <div class="date-main">
-
           <span>24</span>
-
           <div>
-            <b>JANUARY</b>
+            <b>January</b>
             <small>2027</small>
           </div>
-
         </div>
 
-        <div class="date-hindi">
-          रविवार, 24 जनवरी 2027
-        </div>
+        <div class="date-hindi">रविवार, 24 जनवरी 2027</div>
 
         <div class="rule"></div>
 
-        <div class="time-icon">
-          ◷
-        </div>
+        <div class="time-icon">◷</div>
 
         <div class="time">
-          Celebrations begin at
+          Pritibhoj from
           <strong>7:00 PM</strong>
         </div>
 
-        <div class="card-bottom">
-          A NIGHT OF JOY, RITUALS & EVERLASTING LOVE
+        <div class="card-bottom">A night of joy, rituals and everlasting love</div>
+
+      </div>
+
+      <!-- COUNTDOWN -->
+      <div class="countdown" id="countdown" aria-label="Countdown to the wedding">
+        <div class="count-box">
+          <b data-unit="days">00</b>
+          <span>Days</span>
+        </div>
+        <div class="count-box">
+          <b data-unit="hours">00</b>
+          <span>Hours</span>
+        </div>
+        <div class="count-box">
+          <b data-unit="minutes">00</b>
+          <span>Minutes</span>
+        </div>
+        <div class="count-box">
+          <b data-unit="seconds">00</b>
+          <span>Seconds</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================================================
+         PROGRAMME
+    ================================================= -->
+    <section class="programme section section--dark" id="programme">
+
+      <p class="section-label">Wedding programme</p>
+
+      <div class="lotus">❀</div>
+
+      <h2>वैवाहिक कार्यक्रम</h2>
+
+      <p class="lead">दिनांक 24.01.2027 (रविवार)</p>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <h3>मण्डपाच्छादन, चूलबारी</h3>
+          <p>Mandap Aachhadan and Chulbari</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>हल्दी कलश</h3>
+          <p>Haldi Kalash</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>बारात आगमन</h3>
+          <p>Arrival of the Baraat</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>शुभ विवाह</h3>
+          <p>The wedding ceremony, in the evening</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>प्रीतिभोज</h3>
+          <p>Wedding feast, from 7:00 PM</p>
         </div>
 
       </div>
 
     </section>
 
-    <!-- WEDDING VENUE -->
+    <!-- ================================================
+         VENUE
+    ================================================= -->
     <section class="venue section" id="venue">
 
-      <div class="section-label">
-        WHERE THE MAGIC HAPPENS
-      </div>
+      <p class="section-label">Where the magic happens</p>
 
-      <div class="venue-symbol">
-        ♧
-      </div>
+      <div class="venue-symbol">♧</div>
 
       <h2>
         Join us in <i>Gaya</i>
       </h2>
 
-      <div class="venue-name">
-        Hotel Basant Vihar International
-      </div>
+      <div class="venue-name">Hotel Basant Vihar International</div>
 
       <p>
         Gurudwara Road, Gol Bagicha,<br>
         Gaya, Bihar 823002
       </p>
+
+      <div class="map-frame">
+        <iframe
+          title="Map showing Hotel Basant Vihar International, Gaya"
+          src="https://www.google.com/maps?q=Hotel+Basant+Vihar+International+Gaya+Bihar&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
 
       <a
         class="map-link"
@@ -246,17 +416,17 @@
         rel="noopener noreferrer"
         href="https://www.google.com/maps/search/?api=1&query=Hotel+Basant+Vihar+International+Gaya+Bihar"
       >
-        VIEW ON GOOGLE MAPS ↗
+        View on Google Maps ↗
       </a>
 
     </section>
 
-    <!-- CLOSING MESSAGE -->
+    <!-- ================================================
+         CLOSING MESSAGE
+    ================================================= -->
     <section class="closing section">
 
-      <div class="closing-ornament">
-        ❧ ✧ ❧
-      </div>
+      <div class="closing-ornament">❧ ✧ ❧</div>
 
       <p class="closing-hindi">
         आपकी उपस्थिति एवं आशीर्वाद<br>
@@ -265,35 +435,55 @@
 
       <h2>
         With love,<br>
-        <i>Payal & Neeraj</i>
+        <i>Payal &amp; Neeraj</i>
       </h2>
 
-      <div class="closing-date">
-        24 · 01 · 2027 &nbsp; | &nbsp; GAYA, BIHAR
-      </div>
+      <div class="closing-date">24 January 2027 &nbsp;|&nbsp; Gaya, Bihar</div>
 
     </section>
 
-    <!-- FAMILY BLESSINGS -->
-    <section class="family-blessings section">
+    <!-- ================================================
+         FAMILY BLESSINGS
+         (Aakanshi first, then Darshanabhilashi)
+    ================================================= -->
+    <section class="family-blessings section section--dark" id="blessings">
 
-      <div class="section-label">
-        WITH LOVE & BLESSINGS
-      </div>
+      <svg class="section-art section-art--gold" aria-hidden="true">
+        <use href="#ganesha-art" width="100%" height="100%"></use>
+      </svg>
 
-      <div class="lotus">
-        ❀
-      </div>
+      <p class="section-label">With love and blessings</p>
 
-      <h2>
-        दर्शनाभिलाषी
-      </h2>
+      <div class="lotus">❀</div>
+
+      <!-- AAKANSHI -->
+      <h2>आकांक्षी</h2>
 
       <div class="family-frame">
 
-        <div class="family-ornament">
-          ❧ ✧ ❧
-        </div>
+        <div class="family-ornament">❧ ✧ ❧</div>
+
+        <p>
+          श्री अजीत कुमार सिन्हा
+        </p>
+
+        <div class="family-divider">✦</div>
+
+        <p class="pihu-note">
+          मेरी दीदी की छादी में जलूल छे जलूल आना
+          <span>– ‘पिहू’</span>
+        </p>
+
+        <div class="family-ornament">❧ ✧ ❧</div>
+
+      </div>
+
+      <!-- DARSHANABHILASHI -->
+      <h2>दर्शनाभिलाषी</h2>
+
+      <div class="family-frame">
+
+        <div class="family-ornament">❧ ✧ ❧</div>
 
         <p>
           दिलीप कु० सिन्हा<br>
@@ -305,17 +495,11 @@
           विकास · आकाश
         </p>
 
-        <div class="family-divider">
-          ✦
-        </div>
+        <div class="family-divider">✦</div>
 
-        <h3>
-          एवं समस्त सिन्हा परिवार
-        </h3>
+        <h3>एवं समस्त सिन्हा परिवार</h3>
 
-        <div class="family-ornament">
-          ❧ ✧ ❧
-        </div>
+        <div class="family-ornament">❧ ✧ ❧</div>
 
       </div>
 
@@ -330,19 +514,16 @@
 
   <!-- FOOTER -->
   <footer>
-    MADE WITH LOVE
+    Made with love
     <span>✦</span>
-    PAYAL & NEERAJ
+    Payal &amp; Neeraj
     <span>✦</span>
     2027
   </footer>
 
   <!-- WEDDING MUSIC -->
   <audio id="weddingAudio" loop preload="auto">
-    <source
-      src="assets/wedding-music.mp3"
-      type="audio/mpeg"
-    >
+    <source src="assets/wedding-music.mp3" type="audio/mpeg">
   </audio>
 
   <!-- GSAP ANIMATION LIBRARY -->
