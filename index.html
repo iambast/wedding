@@ -33,84 +33,52 @@
 <body>
 
   <!-- ================================================
-       SHARED ARTWORK (Ganesh ji line art + mandala)
+       SHARED ARTWORK (Ganesh ji line art)
        Drawn once here, reused wherever needed with <use>.
   ================================================= -->
   <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
     <defs>
 
       <!-- GANESH JI -->
-      <symbol id="ganesha-art" viewBox="0 0 400 420">
-        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-
+      <symbol id="ganesha-art" viewBox="0 0 400 440">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <!-- Halo -->
-          <circle cx="200" cy="205" r="192" stroke-dasharray="2 8"></circle>
-          <circle cx="200" cy="205" r="178"></circle>
-
-          <!-- Crown -->
-          <path d="M146 114 L156 76 L178 94 L200 40 L222 94 L244 76 L254 114 Z"></path>
-          <path d="M150 114 Q200 98 250 114"></path>
-          <circle cx="200" cy="72" r="6"></circle>
-          <circle cx="200" cy="104" r="4"></circle>
-          <circle cx="166" cy="96" r="3"></circle>
-          <circle cx="234" cy="96" r="3"></circle>
-
-          <!-- Ears -->
-          <path d="M152 126 C96 98 50 142 68 210 C80 254 128 260 156 216" fill="currentColor" fill-opacity="0.08"></path>
-          <path d="M148 142 C108 130 82 162 92 204 C100 234 128 234 146 206"></path>
-          <path d="M248 126 C304 98 350 142 332 210 C320 254 272 260 244 216" fill="currentColor" fill-opacity="0.08"></path>
-          <path d="M252 142 C292 130 318 162 308 204 C300 234 272 234 254 206"></path>
-
-          <!-- Face -->
-          <path d="M152 114 C140 152 144 192 164 222"></path>
-          <path d="M248 114 C260 152 256 192 236 222"></path>
-
-          <!-- Tilak -->
-          <path d="M200 114 L200 138"></path>
-          <path d="M186 124 Q200 112 214 124"></path>
-
-          <!-- Eyes -->
-          <path d="M170 160 Q182 150 194 160"></path>
-          <path d="M206 160 Q218 150 230 160"></path>
-          <circle cx="182" cy="162" r="2" fill="currentColor"></circle>
-          <circle cx="218" cy="162" r="2" fill="currentColor"></circle>
-
-          <!-- Trunk -->
-          <path d="M200 168 C194 226 198 270 220 298 C240 322 272 310 262 282 C258 270 246 274 250 286" stroke-width="26" stroke-opacity="0.35"></path>
-          <path d="M200 176 C196 232 202 270 222 296"></path>
-          <path d="M184 220 Q200 226 216 220"></path>
-          <path d="M186 248 Q202 254 218 248"></path>
-
-          <!-- Tusk -->
-          <path d="M228 196 C252 202 260 224 250 242"></path>
-
-          <!-- Shoulders and necklace -->
-          <path d="M92 404 C100 344 140 306 176 298"></path>
-          <path d="M308 404 C300 344 260 306 224 298"></path>
-          <path d="M146 322 Q200 372 254 322"></path>
-          <circle cx="200" cy="350" r="5"></circle>
-
-        </g>
-      </symbol>
-
-      <!-- MANDALA -->
-      <symbol id="mandala-art" viewBox="0 0 400 400">
-        <g fill="none" stroke="currentColor" stroke-width="1.2">
-          <circle cx="200" cy="200" r="196"></circle>
-          <circle cx="200" cy="200" r="168" stroke-dasharray="3 7"></circle>
-          <circle cx="200" cy="200" r="104"></circle>
-          <ellipse cx="200" cy="124" rx="16" ry="48"></ellipse>
-          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(30 200 200)"></ellipse>
-          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(60 200 200)"></ellipse>
-          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(90 200 200)"></ellipse>
-          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(120 200 200)"></ellipse>
-          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(150 200 200)"></ellipse>
-          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(180 200 200)"></ellipse>
-          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(210 200 200)"></ellipse>
-          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(240 200 200)"></ellipse>
-          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(270 200 200)"></ellipse>
-          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(300 200 200)"></ellipse>
-          <ellipse cx="200" cy="124" rx="16" ry="48" transform="rotate(330 200 200)"></ellipse>
+          <circle stroke-width="1" cx="200" cy="214" r="192"></circle>
+          <circle stroke-width="0.8" stroke-opacity="0.5" cx="200" cy="214" r="184"></circle>
+          <!-- Crown, ears, face (left half then mirrored right half) -->
+          <path d="M148 108 C146 94 148 82 154 74 C160 66 168 66 174 70 C178 58 188 44 200 30"></path>
+          <path d="M146 122 C100 96 52 130 58 192 C62 236 108 252 144 214"></path>
+          <path d="M142 140 C112 126 84 150 90 190 C94 218 120 224 140 200"></path>
+          <path d="M150 108 C140 136 142 170 160 196"></path>
+          <path d="M160 196 C168 210 178 214 188 212"></path>
+          <path d="M164 140 Q176 130 188 138"></path>
+          <path d="M166 152 Q177 161 186 153"></path>
+          <path d="M180 214 C162 220 152 238 160 258"></path>
+          <path d="M96 428 C98 356 138 316 176 304"></path>
+          <path d="M152 322 Q172 356 200 356"></path>
+          <circle cx="164" cy="88" r="3"></circle>
+          <path d="M 252 108 C 254 94 252 82 246 74 C 240 66 232 66 226 70 C 222 58 212 44 200 30"></path>
+          <path d="M 254 122 C 300 96 348 130 342 192 C 338 236 292 252 256 214"></path>
+          <path d="M 258 140 C 288 126 316 150 310 190 C 306 218 280 224 260 200"></path>
+          <path d="M 250 108 C 260 136 258 170 240 196"></path>
+          <path d="M 240 196 C 232 210 222 214 212 212"></path>
+          <path d="M 236 140 Q 224 130 212 138"></path>
+          <path d="M 234 152 Q 223 161 214 153"></path>
+          <path d="M 220 214 C 238 220 248 238 240 258"></path>
+          <path d="M 304 428 C 302 356 262 316 224 304"></path>
+          <path d="M 248 322 Q 228 356 200 356"></path>
+          <circle cx="236" cy="88" r="3"></circle>
+          <!-- Centre: crown band, tilak, trunk, pendant -->
+          <path d="M148 108 Q200 96 252 108"></path>
+          <path d="M189 116 Q200 130 211 116"></path>
+          <path d="M200 110 L200 132"></path>
+          <path fill="currentColor" fill-opacity="0.1" d="M213 142 C214 210 214 256 208 286 C202 316 176 334 152 330 C128 326 122 298 140 284 C150 277 162 284 160 294 L152 290 C146 292 148 300 156 304 C168 308 180 298 184 276 C186 250 186 210 187 142 Z"></path>
+          <path d="M190 186 Q200 192 210 186"></path>
+          <path d="M190 214 Q200 220 210 214"></path>
+          <path d="M189 242 Q198 248 207 242"></path>
+          <circle cx="200" cy="72" r="5"></circle>
+          <circle cx="200" cy="22" r="3"></circle>
+          <circle cx="200" cy="368" r="5"></circle>
         </g>
       </symbol>
 
@@ -204,11 +172,52 @@
 
       <div class="hero-art" aria-hidden="true">
         <div class="hero-glow"></div>
-        <svg class="mandala">
-          <use href="#mandala-art" width="100%" height="100%"></use>
-        </svg>
-        <svg class="ganesha-bg">
-          <use href="#ganesha-art" width="100%" height="100%"></use>
+        <svg class="ganesha-bg" id="heroGanesha" viewBox="0 0 400 440">
+          <defs>
+            <linearGradient id="gLine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="440">
+              <stop offset="0" stop-color="#f7e7b7"></stop>
+              <stop offset="1" stop-color="#c9983f"></stop>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#gLine)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Halo -->
+            <circle stroke-width="1" class="gl" cx="200" cy="214" r="192"></circle>
+            <circle stroke-width="0.8" stroke-opacity="0.5" class="gl" cx="200" cy="214" r="184"></circle>
+            <!-- Crown, ears, face (left half then mirrored right half) -->
+            <path class="gl" d="M148 108 C146 94 148 82 154 74 C160 66 168 66 174 70 C178 58 188 44 200 30"></path>
+            <path class="gl" d="M146 122 C100 96 52 130 58 192 C62 236 108 252 144 214"></path>
+            <path class="gl" d="M142 140 C112 126 84 150 90 190 C94 218 120 224 140 200"></path>
+            <path class="gl" d="M150 108 C140 136 142 170 160 196"></path>
+            <path class="gl" d="M160 196 C168 210 178 214 188 212"></path>
+            <path class="gl" d="M164 140 Q176 130 188 138"></path>
+            <path class="gl" d="M166 152 Q177 161 186 153"></path>
+            <path class="gl" d="M180 214 C162 220 152 238 160 258"></path>
+            <path class="gl" d="M96 428 C98 356 138 316 176 304"></path>
+            <path class="gl" d="M152 322 Q172 356 200 356"></path>
+            <circle class="gl" cx="164" cy="88" r="3"></circle>
+            <path class="gl" d="M 252 108 C 254 94 252 82 246 74 C 240 66 232 66 226 70 C 222 58 212 44 200 30"></path>
+            <path class="gl" d="M 254 122 C 300 96 348 130 342 192 C 338 236 292 252 256 214"></path>
+            <path class="gl" d="M 258 140 C 288 126 316 150 310 190 C 306 218 280 224 260 200"></path>
+            <path class="gl" d="M 250 108 C 260 136 258 170 240 196"></path>
+            <path class="gl" d="M 240 196 C 232 210 222 214 212 212"></path>
+            <path class="gl" d="M 236 140 Q 224 130 212 138"></path>
+            <path class="gl" d="M 234 152 Q 223 161 214 153"></path>
+            <path class="gl" d="M 220 214 C 238 220 248 238 240 258"></path>
+            <path class="gl" d="M 304 428 C 302 356 262 316 224 304"></path>
+            <path class="gl" d="M 248 322 Q 228 356 200 356"></path>
+            <circle class="gl" cx="236" cy="88" r="3"></circle>
+            <!-- Centre: crown band, tilak, trunk, pendant -->
+            <path class="gl" d="M148 108 Q200 96 252 108"></path>
+            <path class="gl" d="M189 116 Q200 130 211 116"></path>
+            <path class="gl" d="M200 110 L200 132"></path>
+            <path fill="#e8c77e" fill-opacity="0.1" class="gl gf" d="M213 142 C214 210 214 256 208 286 C202 316 176 334 152 330 C128 326 122 298 140 284 C150 277 162 284 160 294 L152 290 C146 292 148 300 156 304 C168 308 180 298 184 276 C186 250 186 210 187 142 Z"></path>
+            <path class="gl" d="M190 186 Q200 192 210 186"></path>
+            <path class="gl" d="M190 214 Q200 220 210 214"></path>
+            <path class="gl" d="M189 242 Q198 248 207 242"></path>
+            <circle class="gl" cx="200" cy="72" r="5"></circle>
+            <circle class="gl" cx="200" cy="22" r="3"></circle>
+            <circle class="gl" cx="200" cy="368" r="5"></circle>
+          </g>
         </svg>
       </div>
 
