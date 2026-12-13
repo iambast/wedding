@@ -216,12 +216,39 @@ function initializeWebsiteAnimations() {
     ease: "back.out(1.7)"
   }, "-=0.45");
 
-  tl.from(".ganesha-bg", {
-    scale: 0.85,
-    opacity: 0,
-    duration: 1.8,
-    ease: "power2.out"
-  }, "-=1.2");
+  // Ganesh ji draws himself line by line, then his glow settles in.
+  tl.to("#heroGanesha .gl", {
+    strokeDashoffset: 0,
+    duration: 2.2,
+    stagger: 0.07,
+    ease: "power2.inOut",
+    onComplete: () => gsap.set("#heroGanesha .gl", { strokeDasharray: "none" })
+  }, "-=1.6");
+
+  tl.to("#heroGanesha .gf", {
+    fillOpacity: 0.12,
+    duration: 1.6,
+    ease: "power1.out"
+  }, "-=0.9");
+
+  // After drawing, he gently floats and breathes.
+  tl.add(() => {
+    gsap.to("#heroGanesha", {
+      y: -8,
+      duration: 6,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+
+    gsap.to("#heroGanesha", {
+      opacity: 0.5,
+      duration: 4.5,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+  });
 
   tl.from(".hindi-title", { y: 20, opacity: 0, duration: 0.8 }, "-=0.9");
 
@@ -385,6 +412,26 @@ function initializeWebsiteAnimations() {
       start: "top 98%"
     }
   });
+
+}
+
+// ================================================
+// GANESH JI LINE-DRAWING SETUP
+// ================================================
+
+function prepareGaneshaDrawing() {
+
+  const svg = document.getElementById("heroGanesha");
+
+  if (!svg || !canAnimate) return;
+
+  const lines = svg.querySelectorAll(".gl");
+
+  // pathLength = 1 lets every line draw itself with the same simple values.
+  lines.forEach(line => line.setAttribute("pathLength", "1"));
+
+  gsap.set(lines, { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.set(svg.querySelectorAll(".gf"), { fillOpacity: 0 });
 
 }
 
@@ -609,5 +656,6 @@ function startConfetti() {
 // ================================================
 
 startCountdown();
+prepareGaneshaDrawing();
 createGoldDust();
 updateProgress();
