@@ -314,10 +314,10 @@ svg {
   inset: 0;
   z-index: -2;
   background-image: var(--lattice);
-  opacity: 0.9;
+  opacity: 0.3;
 }
 
-/* Hero artwork: glow, mandala and Ganesh ji stacked in the centre */
+/* Hero artwork: soft glow and Ganesh ji line art stacked in the centre */
 
 .hero-art {
   position: absolute;
@@ -342,26 +342,12 @@ svg {
     radial-gradient(circle, rgba(232, 199, 126, 0.3) 0%, rgba(232, 199, 126, 0) 66%);
 }
 
-.mandala {
-  width: min(135vw, 980px);
-  aspect-ratio: 1;
-
-  color: var(--gold);
-  opacity: 0.2;
-
-  animation: slowSpin 140s linear infinite;
-}
-
 .ganesha-bg {
-  width: min(92vw, 600px);
-  aspect-ratio: 400 / 420;
+  width: min(94vw, 560px);
+  aspect-ratio: 400 / 440;
 
-  color: var(--gold-light);
-  opacity: 0.2;
-}
-
-@keyframes slowSpin {
-  to { transform: rotate(360deg); }
+  opacity: 0.38;
+  filter: drop-shadow(0 0 14px rgba(232, 199, 126, 0.35));
 }
 
 /* Floating gold dust */
@@ -453,6 +439,7 @@ svg {
 
 .names-hindi {
   margin: 22px 0 18px;
+  text-shadow: 0 2px 16px rgba(47, 10, 13, 0.85);
 
   font-family: var(--hindi);
   font-size: clamp(20px, 3vw, 28px);
@@ -466,6 +453,7 @@ svg {
 
 .hero-copy {
   max-width: 560px;
+  text-shadow: 0 2px 16px rgba(47, 10, 13, 0.85);
 
   font-size: clamp(19px, 2vw, 23px);
   font-weight: 500;
@@ -613,7 +601,7 @@ svg {
   z-index: 0;
 
   width: min(120vw, 780px);
-  aspect-ratio: 400 / 420;
+  aspect-ratio: 400 / 440;
 
   color: var(--wine-800);
   opacity: 0.07;
@@ -1181,7 +1169,7 @@ footer span {
   left: 50%;
 
   width: 120%;
-  aspect-ratio: 400 / 420;
+  aspect-ratio: 400 / 440;
 
   color: var(--gold-light);
   opacity: 0.12;
