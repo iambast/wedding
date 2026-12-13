@@ -1,34 +1,357 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#5a1716"><meta name="description" content="A royal wedding invitation celebrating Payal Sinha and Neeraj Kumar Sinha on 24 January 2027 in Gaya, Bihar.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5a1716">
+
+  <meta name="description" content="A royal wedding invitation celebrating Payal Sinha and Neeraj Kumar Sinha on 24 January 2027 in Gaya, Bihar.">
+
   <title>Payal & Neeraj | शुभ विवाह</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+  <!-- ROYAL INVITATION REVEAL -->
+  <div class="reveal-screen" id="revealScreen">
+
+    <div class="reveal-card">
+
+      <div class="reveal-symbol">ॐ</div>
+
+      <p>YOU ARE CORDIALLY INVITED</p>
+
+      <h1>
+        Payal <span>&</span> Neeraj
+      </h1>
+
+      <div class="reveal-divider">
+        ✧ ❧ ✧
+      </div>
+
+      <p class="reveal-hindi">
+        शुभ विवाह
+      </p>
+
+      <button id="openInvitation" type="button">
+        OPEN YOUR INVITATION ✨
+      </button>
+
+      <small>
+        24 JANUARY 2027 · GAYA
+      </small>
+
+    </div>
+
+  </div>
+
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- BACKGROUND TEXTURE -->
   <div class="grain"></div>
-  <nav class="topbar"><a class="monogram" href="#home">P <span>✦</span> N</a><div class="navlinks"><a href="#story">Our Invitation</a><a href="#details">The Celebration</a><a href="#venue">Venue</a></div><button class="music" id="musicBtn" aria-label="Play wedding music"><span class="music-dot">♪</span><span id="musicLabel">Music off</span></button></nav>
+
+  <!-- NAVIGATION -->
+  <nav class="topbar">
+
+    <a class="monogram" href="#home">
+      P <span>✦</span> N
+    </a>
+
+    <div class="navlinks">
+      <a href="#story">Our Invitation</a>
+      <a href="#details">The Celebration</a>
+      <a href="#venue">Venue</a>
+    </div>
+
+    <button
+      class="music"
+      id="musicBtn"
+      type="button"
+      aria-label="Play wedding music"
+    >
+      <span class="music-dot">♪</span>
+      <span id="musicLabel">Music off</span>
+    </button>
+
+  </nav>
+
   <main>
+
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
-      <div class="hero-glow"></div><div class="hero-kicker">A CELEBRATION OF LOVE & FOREVER</div>
-      <div class="ornament">❧ <span>श्री गणेशाय नमः</span> ❧</div>
-      <div class="ganesha">ॐ</div>
-      <p class="hindi-title">शुभ विवाह</p>
-      <div class="fine-line"><i></i> ✧ <i></i></div>
-      <h1>Payal <em>&</em> Neeraj</h1>
-      <p class="names-hindi">पायल सिन्हा <span>संग</span> नीरज कुमार सिन्हा</p>
-      <p class="hero-copy">Two hearts, one beautiful journey.<br>With the blessings of our families, we invite you to celebrate our union.</p>
-      <a class="scroll-cue" href="#story">SCROLL TO EXPLORE <span>↓</span></a>
+
+      <div class="hero-glow"></div>
+
+      <div class="hero-kicker">
+        A CELEBRATION OF LOVE & FOREVER
+      </div>
+
+      <div class="ornament">
+        ❧ <span>श्री गणेशाय नमः</span> ❧
+      </div>
+
+      <div class="ganesha">
+        ॐ
+      </div>
+
+      <p class="hindi-title">
+        शुभ विवाह
+      </p>
+
+      <div class="fine-line">
+        <i></i> ✧ <i></i>
+      </div>
+
+      <h1>
+        Payal <em>&</em> Neeraj
+      </h1>
+
+      <p class="names-hindi">
+        पायल सिन्हा <span>संग</span> नीरज कुमार सिन्हा
+      </p>
+
+      <p class="hero-copy">
+        Two hearts, one beautiful journey.<br>
+        With the blessings of our families, we invite you to celebrate our union.
+      </p>
+
+      <a class="scroll-cue" href="#story">
+        SCROLL TO EXPLORE
+        <span>↓</span>
+      </a>
+
     </section>
-    <section class="intro section" id="story"><div class="section-label">WITH THE BLESSINGS OF THE ALMIGHTY</div><div class="lotus">❀</div><h2>A beautiful beginning,<br><i>a forever to cherish.</i></h2><p>As we step into a new chapter of togetherness, your presence and blessings will make our celebration even more special. Join us as two families come together in love, laughter and tradition.</p><div class="signature">सादर आमंत्रित</div></section>
-    <section class="invite-card section" id="details"><div class="section-label">SAVE THE DATE</div><div class="card-frame"><div class="card-top">✧ &nbsp; THE WEDDING CELEBRATION &nbsp; ✧</div><div class="date-day">SUNDAY</div><div class="date-main"><span>24</span><div><b>JANUARY</b><small>2027</small></div></div><div class="date-hindi">रविवार, 24 जनवरी 2027</div><div class="rule"></div><div class="time-icon">◷</div><div class="time">Celebrations begin at <strong>7:00 PM</strong></div><div class="card-bottom">A NIGHT OF JOY, RITUALS & EVERLASTING LOVE</div></div></section>
-    <section class="venue section" id="venue"><div class="section-label">WHERE THE MAGIC HAPPENS</div><div class="venue-symbol">♧</div><h2>Join us in <i>Gaya</i></h2><div class="venue-name">Hotel Basant Vihar International</div><p>Gurudwara Road, Gol Bagicha,<br>Gaya, Bihar 823002</p><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Basant+Vihar+International+Gaya+Bihar">VIEW ON GOOGLE MAPS ↗</a></section>
-    <section class="closing section"><div class="closing-ornament">❧ ✧ ❧</div><p class="closing-hindi">आपकी उपस्थिति एवं आशीर्वाद<br>हमारे लिए अमूल्य होंगे।</p><h2>With love,<br><i>Payal & Neeraj</i></h2><div class="closing-date">24 · 01 · 2027 &nbsp; | &nbsp; GAYA, BIHAR</div></section>
+
+    <!-- INVITATION STORY -->
+    <section class="intro section" id="story">
+
+      <div class="section-label">
+        WITH THE BLESSINGS OF THE ALMIGHTY
+      </div>
+
+      <div class="lotus">
+        ❀
+      </div>
+
+      <h2>
+        A beautiful beginning,<br>
+        <i>a forever to cherish.</i>
+      </h2>
+
+      <p>
+        As we step into a new chapter of togetherness,
+        your presence and blessings will make our celebration
+        even more special. Join us as two families come together
+        in love, laughter and tradition.
+      </p>
+
+      <div class="signature">
+        सादर आमंत्रित
+      </div>
+
+    </section>
+
+    <!-- WEDDING DATE AND TIME -->
+    <section class="invite-card section" id="details">
+
+      <div class="section-label">
+        SAVE THE DATE
+      </div>
+
+      <div class="card-frame">
+
+        <div class="card-top">
+          ✧ &nbsp; THE WEDDING CELEBRATION &nbsp; ✧
+        </div>
+
+        <div class="date-day">
+          SUNDAY
+        </div>
+
+        <div class="date-main">
+
+          <span>24</span>
+
+          <div>
+            <b>JANUARY</b>
+            <small>2027</small>
+          </div>
+
+        </div>
+
+        <div class="date-hindi">
+          रविवार, 24 जनवरी 2027
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="time-icon">
+          ◷
+        </div>
+
+        <div class="time">
+          Celebrations begin at
+          <strong>7:00 PM</strong>
+        </div>
+
+        <div class="card-bottom">
+          A NIGHT OF JOY, RITUALS & EVERLASTING LOVE
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- WEDDING VENUE -->
+    <section class="venue section" id="venue">
+
+      <div class="section-label">
+        WHERE THE MAGIC HAPPENS
+      </div>
+
+      <div class="venue-symbol">
+        ♧
+      </div>
+
+      <h2>
+        Join us in <i>Gaya</i>
+      </h2>
+
+      <div class="venue-name">
+        Hotel Basant Vihar International
+      </div>
+
+      <p>
+        Gurudwara Road, Gol Bagicha,<br>
+        Gaya, Bihar 823002
+      </p>
+
+      <a
+        class="map-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://www.google.com/maps/search/?api=1&query=Hotel+Basant+Vihar+International+Gaya+Bihar"
+      >
+        VIEW ON GOOGLE MAPS ↗
+      </a>
+
+    </section>
+
+    <!-- CLOSING MESSAGE -->
+    <section class="closing section">
+
+      <div class="closing-ornament">
+        ❧ ✧ ❧
+      </div>
+
+      <p class="closing-hindi">
+        आपकी उपस्थिति एवं आशीर्वाद<br>
+        हमारे लिए अमूल्य होंगे।
+      </p>
+
+      <h2>
+        With love,<br>
+        <i>Payal & Neeraj</i>
+      </h2>
+
+      <div class="closing-date">
+        24 · 01 · 2027 &nbsp; | &nbsp; GAYA, BIHAR
+      </div>
+
+    </section>
+
+    <!-- DARSHANABHILASHI -->
+    <section class="family-blessings section">
+
+      <div class="section-label">
+        WITH LOVE & BLESSINGS
+      </div>
+
+      <div class="lotus">
+        ❀
+      </div>
+
+      <h2>
+        दर्शनाभिलाषी
+      </h2>
+
+      <div class="family-frame">
+
+        <div class="family-ornament">
+          ❧ ✧ ❧
+        </div>
+
+        <p>
+          दिलीप कु० सिन्हा<br>
+          अरुण कु० सिन्हा<br>
+          प्रभात कु० सिन्हा<br>
+          नीरज कु० सिन्हा<br>
+          राहुल · ऋषभ<br>
+          अपूर्व आदित्य · अतुल<br>
+          विकास · आकाश
+        </p>
+
+        <div class="family-divider">
+          ✦
+        </div>
+
+        <h3>
+          एवं समस्त सिन्हा परिवार
+        </h3>
+
+        <div class="family-ornament">
+          ❧ ✧ ❧
+        </div>
+
+      </div>
+
+      <p class="family-message">
+        आपका स्नेह, आशीर्वाद एवं शुभकामनाएँ
+        हमारे इस मंगल अवसर को और भी विशेष बनाएँगी।
+      </p>
+
+    </section>
+
   </main>
-  <footer>MADE WITH LOVE <span>✦</span> PAYAL & NEERAJ <span>✦</span> 2027</footer>
-  <audio id="weddingAudio" loop preload="none"><source src="assets/wedding-music.mp3" type="audio/mpeg"></audio>
+
+  <!-- FOOTER -->
+  <footer>
+    MADE WITH LOVE
+    <span>✦</span>
+    PAYAL & NEERAJ
+    <span>✦</span>
+    2027
+  </footer>
+
+  <!-- WEDDING MUSIC -->
+  <audio
+    id="weddingAudio"
+    loop
+    preload="auto"
+  >
+    <source
+      src="assets/wedding-music.mp3"
+      type="audio/mpeg"
+    >
+  </audio>
+
+  <!-- MAIN JAVASCRIPT -->
   <script src="script.js"></script>
-</body></html>
+
+</body>
+</html>
