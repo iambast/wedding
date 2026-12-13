@@ -1,1 +1,758 @@
-:root{--wine:#651d1c;--wine2:#8b3026;--gold:#bd8a3d;--pale:#f8edcf;--cream:#fff9e9;--green:#36543b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:var(--wine);font-family:'Cormorant Garamond',serif}.grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}.topbar{height:76px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;background:#fff9e9e8;border-bottom:1px solid #c49b5b66;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.monogram{font-size:25px;color:var(--wine);text-decoration:none;font-weight:700;letter-spacing:2px}.monogram span{color:var(--gold);font-size:15px}.navlinks{display:flex;gap:32px}.navlinks a{font-size:17px;text-decoration:none;color:var(--wine);letter-spacing:1px}.music{border:1px solid var(--gold);background:transparent;color:var(--wine);padding:10px 15px;border-radius:30px;font:15px 'Cormorant Garamond';cursor:pointer}.music-dot{color:var(--gold);font-size:19px;margin-right:7px}.hero{min-height:calc(100svh - 76px);position:relative;overflow:hidden;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 22px 85px;background:radial-gradient(ellipse at center,#fff9e9 0,#f4e3b8 58%,#e8cc91 100%)}.hero:before,.hero:after{content:'✿';position:absolute;color:#b78946;opacity:.35;font-size:clamp(110px,20vw,260px);top:5%;left:2%;transform:rotate(-25deg)}.hero:after{left:auto;right:2%;top:auto;bottom:3%;transform:rotate(25deg)}.hero-glow{position:absolute;width:min(78vw,750px);aspect-ratio:1;border:1px solid #c49b5b66;border-radius:50%;box-shadow:0 0 0 18px #c49b5b10,0 0 0 38px #c49b5b0b}.hero-kicker,.section-label{font-size:12px;letter-spacing:4px;color:#987039}.ornament{font-size:19px;margin-top:30px;color:var(--gold)}.ornament span{font-family:'Tiro Devanagari Hindi';font-size:18px;color:var(--wine)}.ganesha{font-family:serif;font-size:43px;color:var(--wine);margin:12px 0 0}.hindi-title{font:clamp(38px,7vw,66px) 'Tiro Devanagari Hindi';margin:5px 0;color:var(--wine)}.fine-line{display:flex;align-items:center;gap:12px;color:var(--gold);margin:12px 0}.fine-line i{width:65px;height:1px;background:var(--gold)}h1{font:clamp(58px,10vw,108px) 'Playfair Display',serif;font-weight:500;letter-spacing:-3px;margin:8px 0 0;color:var(--wine)}h1 em{font-family:'Cormorant Garamond';font-size:.65em;color:var(--gold)}.names-hindi{font:clamp(18px,3vw,25px) 'Tiro Devanagari Hindi';margin:15px 0 20px}.names-hindi span{color:var(--gold);padding:0 9px}.hero-copy{font-size:20px;line-height:1.5;max-width:520px;color:#70413a}.scroll-cue{position:absolute;bottom:26px;text-decoration:none;color:#987039;letter-spacing:3px;font-size:10px}.scroll-cue span{display:block;font-size:20px;margin-top:7px}.section{text-align:center;padding:110px 22px}.intro{background:#fff9e9}.lotus{font-size:38px;color:var(--gold);margin:25px}.section h2{font:clamp(38px,6vw,65px) 'Playfair Display';font-weight:400;line-height:1.08;margin:0 0 24px}.section h2 i{color:#a97837;font-family:'Cormorant Garamond';font-weight:500}.intro>p{max-width:590px;margin:0 auto;font-size:21px;line-height:1.55;color:#795149}.signature{font:28px 'Tiro Devanagari Hindi';margin-top:36px;color:var(--wine)}.invite-card{background:linear-gradient(135deg,#ead39e,#f8edcf 45%,#e9d09a)}.card-frame{max-width:560px;margin:45px auto 0;padding:45px 30px;border:1px solid #b9873f;outline:1px solid #b9873f;outline-offset:7px;box-shadow:inset 0 0 0 8px #b9873f18;background:#fff8e5a8}.card-top,.card-bottom{font-size:11px;letter-spacing:3px;color:#987039}.date-day{font-size:18px;letter-spacing:6px;margin-top:42px}.date-main{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto}.date-main>span{font:100px 'Playfair Display';line-height:1;color:var(--wine)}.date-main div{text-align:left;display:flex;flex-direction:column;font:22px 'Playfair Display';letter-spacing:3px}.date-main small{font:18px 'Cormorant Garamond';letter-spacing:6px}.date-hindi{font:22px 'Tiro Devanagari Hindi';margin:15px}.rule{width:80px;height:1px;background:var(--gold);margin:25px auto}.time-icon{font-size:28px;color:var(--gold)}.time{font-size:21px;margin:5px 0 35px}.time strong{color:var(--wine)}.venue{background:#fff9e9}.venue-symbol{font-size:55px;color:var(--gold);margin:25px}.venue-name{font:clamp(25px,4vw,36px) 'Playfair Display';margin:30px 0 12px}.venue p{font-size:21px;line-height:1.45;color:#795149}.map-link{display:inline-block;margin-top:20px;padding:13px 22px;border:1px solid var(--gold);text-decoration:none;color:var(--wine);letter-spacing:2px;font-size:12px}.closing{background:radial-gradient(ellipse at center,#fff7df,#e7cc91);padding:100px 20px}.closing-ornament{font-size:32px;color:var(--gold);margin-bottom:20px}.closing-hindi{font:25px 'Tiro Devanagari Hindi';line-height:1.7}.closing h2{margin-top:35px}.closing-date{letter-spacing:3px;color:#987039;font-size:12px;margin-top:35px}footer{text-align:center;background:#5b1c1b;color:#f4dfb3;padding:25px 10px;font-size:10px;letter-spacing:3px}footer span{color:#d7ad60;margin:0 8px}@media(max-width:650px){.topbar{height:64px;padding:0 16px}.navlinks{display:none}.music{padding:8px 12px}.hero{min-height:calc(100svh - 64px)}.hero:before{left:-45px}.hero:after{right:-45px}.section{padding:80px 20px}.card-frame{padding:35px 16px}.date-main>span{font-size:82px}.date-main div{font-size:18px}.time{font-size:18px}.hero-copy{font-size:18px}}
+
+:root {
+  --wine: #651d1c;
+  --wine2: #8b3026;
+  --gold: #bd8a3d;
+  --pale: #f8edcf;
+  --cream: #fff9e9;
+  --green: #36543b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--pale);
+  color: var(--wine);
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* GRAIN EFFECT */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: .11;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+/* NAVIGATION */
+
+.topbar {
+  height: 76px;
+  padding: 0 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff9e9e8;
+  border-bottom: 1px solid #c49b5b66;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+}
+
+.monogram {
+  font-size: 25px;
+  color: var(--wine);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.monogram span {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.navlinks {
+  display: flex;
+  gap: 32px;
+}
+
+.navlinks a {
+  font-size: 17px;
+  text-decoration: none;
+  color: var(--wine);
+  letter-spacing: 1px;
+}
+
+.music {
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--wine);
+  padding: 10px 15px;
+  border-radius: 30px;
+  font: 15px 'Cormorant Garamond';
+  cursor: pointer;
+}
+
+.music-dot {
+  color: var(--gold);
+  font-size: 19px;
+  margin-right: 7px;
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: calc(100svh - 76px);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 22px 85px;
+  background: radial-gradient(
+    ellipse at center,
+    #fff9e9 0,
+    #f4e3b8 58%,
+    #e8cc91 100%
+  );
+}
+
+.hero:before,
+.hero:after {
+  content: '✿';
+  position: absolute;
+  color: #b78946;
+  opacity: .35;
+  font-size: clamp(110px, 20vw, 260px);
+  top: 5%;
+  left: 2%;
+  transform: rotate(-25deg);
+}
+
+.hero:after {
+  left: auto;
+  right: 2%;
+  top: auto;
+  bottom: 3%;
+  transform: rotate(25deg);
+}
+
+.hero-glow {
+  position: absolute;
+  width: min(78vw, 750px);
+  aspect-ratio: 1;
+  border: 1px solid #c49b5b66;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px #c49b5b10,
+    0 0 0 38px #c49b5b0b;
+}
+
+.hero-kicker,
+.section-label {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #987039;
+}
+
+.ornament {
+  font-size: 19px;
+  margin-top: 30px;
+  color: var(--gold);
+}
+
+.ornament span {
+  font-family: 'Tiro Devanagari Hindi';
+  font-size: 18px;
+  color: var(--wine);
+}
+
+.ganesha {
+  font-family: serif;
+  font-size: 43px;
+  color: var(--wine);
+  margin: 12px 0 0;
+}
+
+.hindi-title {
+  font: clamp(38px, 7vw, 66px) 'Tiro Devanagari Hindi';
+  margin: 5px 0;
+  color: var(--wine);
+}
+
+.fine-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  margin: 12px 0;
+}
+
+.fine-line i {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+}
+
+h1 {
+  font: clamp(58px, 10vw, 108px) 'Playfair Display', serif;
+  font-weight: 500;
+  letter-spacing: -3px;
+  margin: 8px 0 0;
+  color: var(--wine);
+}
+
+h1 em {
+  font-family: 'Cormorant Garamond';
+  font-size: .65em;
+  color: var(--gold);
+}
+
+.names-hindi {
+  font: clamp(18px, 3vw, 25px) 'Tiro Devanagari Hindi';
+  margin: 15px 0 20px;
+}
+
+.names-hindi span {
+  color: var(--gold);
+  padding: 0 9px;
+}
+
+.hero-copy {
+  font-size: 20px;
+  line-height: 1.5;
+  max-width: 520px;
+  color: #70413a;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 26px;
+  text-decoration: none;
+  color: #987039;
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+.scroll-cue span {
+  display: block;
+  font-size: 20px;
+  margin-top: 7px;
+}
+
+/* COMMON SECTIONS */
+
+.section {
+  text-align: center;
+  padding: 110px 22px;
+}
+
+/* INTRODUCTION */
+
+.intro {
+  background: #fff9e9;
+}
+
+.lotus {
+  font-size: 38px;
+  color: var(--gold);
+  margin: 25px;
+}
+
+.section h2 {
+  font: clamp(38px, 6vw, 65px) 'Playfair Display';
+  font-weight: 400;
+  line-height: 1.08;
+  margin: 0 0 24px;
+}
+
+.section h2 i {
+  color: #a97837;
+  font-family: 'Cormorant Garamond';
+  font-weight: 500;
+}
+
+.intro > p {
+  max-width: 590px;
+  margin: 0 auto;
+  font-size: 21px;
+  line-height: 1.55;
+  color: #795149;
+}
+
+.signature {
+  font: 28px 'Tiro Devanagari Hindi';
+  margin-top: 36px;
+  color: var(--wine);
+}
+
+/* WEDDING DATE CARD */
+
+.invite-card {
+  background: linear-gradient(
+    135deg,
+    #ead39e,
+    #f8edcf 45%,
+    #e9d09a
+  );
+}
+
+.card-frame {
+  max-width: 560px;
+  margin: 45px auto 0;
+  padding: 45px 30px;
+  border: 1px solid #b9873f;
+  outline: 1px solid #b9873f;
+  outline-offset: 7px;
+  box-shadow: inset 0 0 0 8px #b9873f18;
+  background: #fff8e5a8;
+}
+
+.card-top,
+.card-bottom {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #987039;
+}
+
+.date-day {
+  font-size: 18px;
+  letter-spacing: 6px;
+  margin-top: 42px;
+}
+
+.date-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 auto;
+}
+
+.date-main > span {
+  font: 100px 'Playfair Display';
+  line-height: 1;
+  color: var(--wine);
+}
+
+.date-main div {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  font: 22px 'Playfair Display';
+  letter-spacing: 3px;
+}
+
+.date-main small {
+  font: 18px 'Cormorant Garamond';
+  letter-spacing: 6px;
+}
+
+.date-hindi {
+  font: 22px 'Tiro Devanagari Hindi';
+  margin: 15px;
+}
+
+.rule {
+  width: 80px;
+  height: 1px;
+  background: var(--gold);
+  margin: 25px auto;
+}
+
+.time-icon {
+  font-size: 28px;
+  color: var(--gold);
+}
+
+.time {
+  font-size: 21px;
+  margin: 5px 0 35px;
+}
+
+.time strong {
+  color: var(--wine);
+}
+
+/* VENUE */
+
+.venue {
+  background: #fff9e9;
+}
+
+.venue-symbol {
+  font-size: 55px;
+  color: var(--gold);
+  margin: 25px;
+}
+
+.venue-name {
+  font: clamp(25px, 4vw, 36px) 'Playfair Display';
+  margin: 30px 0 12px;
+}
+
+.venue p {
+  font-size: 21px;
+  line-height: 1.45;
+  color: #795149;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 22px;
+  border: 1px solid var(--gold);
+  text-decoration: none;
+  color: var(--wine);
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+/* CLOSING SECTION */
+
+.closing {
+  background: radial-gradient(
+    ellipse at center,
+    #fff7df,
+    #e7cc91
+  );
+  padding: 100px 20px;
+}
+
+.closing-ornament {
+  font-size: 32px;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.closing-hindi {
+  font: 25px 'Tiro Devanagari Hindi';
+  line-height: 1.7;
+}
+
+.closing h2 {
+  margin-top: 35px;
+}
+
+.closing-date {
+  letter-spacing: 3px;
+  color: #987039;
+  font-size: 12px;
+  margin-top: 35px;
+}
+
+/* DARSHANABHILASHI FAMILY SECTION */
+
+.family-blessings {
+  background: #fff9e9;
+  padding: 100px 22px;
+  text-align: center;
+}
+
+.family-blessings h2 {
+  font-family: 'Tiro Devanagari Hindi';
+  color: var(--wine);
+  margin-bottom: 30px;
+}
+
+.family-frame {
+  max-width: 550px;
+  margin: 35px auto;
+  padding: 40px 20px;
+  border: 1px solid #b88a46;
+  outline: 1px solid #b88a46;
+  outline-offset: 6px;
+  background: linear-gradient(
+    145deg,
+    #fff8e5,
+    #f5e6c3
+  );
+  box-shadow: inset 0 0 0 8px #b9873f12;
+}
+
+.family-frame p {
+  font-family: 'Tiro Devanagari Hindi';
+  font-size: 19px;
+  line-height: 2.1;
+  color: #65251f;
+}
+
+.family-frame h3 {
+  font-family: 'Tiro Devanagari Hindi';
+  color: #7a3026;
+  font-size: 23px;
+}
+
+.family-ornament,
+.family-divider {
+  color: #b88a46;
+  margin: 18px;
+  font-size: 22px;
+}
+
+.family-message {
+  font-family: 'Tiro Devanagari Hindi';
+  line-height: 2;
+  font-size: 18px;
+  color: #795149;
+  max-width: 550px;
+  margin: 30px auto 0;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  background: #5b1c1b;
+  color: #f4dfb3;
+  padding: 25px 10px;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+footer span {
+  color: #d7ad60;
+  margin: 0 8px;
+}
+
+/* ROYAL INVITATION REVEAL */
+
+.reveal-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #8b3026,
+      #5a1716 65%,
+      #351011
+    );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 1s ease,
+    visibility 1s ease;
+}
+
+.reveal-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.reveal-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 55px 25px;
+  text-align: center;
+  color: #f7e7b7;
+  border: 1px solid #d5ae64;
+  outline: 1px solid #d5ae64;
+  outline-offset: 8px;
+  background: linear-gradient(
+    145deg,
+    #6d211d,
+    #3c1012
+  );
+  box-shadow: 0 20px 70px #1b0808;
+  animation: revealEntrance 1.2s ease both;
+}
+
+.reveal-symbol {
+  font-size: 48px;
+  color: #e8c77e;
+  margin-bottom: 15px;
+}
+
+.reveal-card > p:first-of-type {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #e8c77e;
+}
+
+.reveal-card h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(35px, 9vw, 52px);
+  letter-spacing: 0;
+  margin: 25px 0;
+  color: #f7e7b7;
+}
+
+.reveal-card h1 span {
+  color: #e8c77e;
+}
+
+.reveal-divider {
+  color: #e8c77e;
+  margin: 25px;
+  font-size: 24px;
+}
+
+.reveal-hindi {
+  font-family: 'Tiro Devanagari Hindi';
+  font-size: 28px;
+  color: #f7e7b7;
+}
+
+#openInvitation {
+  display: inline-block;
+  background: linear-gradient(
+    135deg,
+    #f1d69a,
+    #c69b50
+  );
+  border: 1px solid #f7e7b7;
+  color: #511716;
+  padding: 16px 24px;
+  margin: 25px 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#openInvitation:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #e8c77e55;
+}
+
+.reveal-card small {
+  display: block;
+  letter-spacing: 2px;
+  color: #e8c77e;
+  font-size: 10px;
+}
+
+@keyframes revealEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* CONFETTI CANVAS */
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+/* MUSIC BUTTON ANIMATION */
+
+.music-dot {
+  display: inline-block;
+  transition: transform .3s ease;
+}
+
+.music:has(+ span) {
+  cursor: pointer;
+}
+
+.music[aria-label="Pause wedding music"] .music-dot {
+  animation: musicPulse 1s infinite ease-in-out;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+  .topbar {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .navlinks {
+    display: none;
+  }
+
+  .music {
+    padding: 8px 12px;
+  }
+
+  .hero {
+    min-height: calc(100svh - 64px);
+  }
+
+  .hero:before {
+    left: -45px;
+  }
+
+  .hero:after {
+    right: -45px;
+  }
+
+  .section {
+    padding: 80px 20px;
+  }
+
+  .card-frame {
+    padding: 35px 16px;
+  }
+
+  .date-main > span {
+    font-size: 82px;
+  }
+
+  .date-main div {
+    font-size: 18px;
+  }
+
+  .time {
+    font-size: 18px;
+  }
+
+  .hero-copy {
+    font-size: 18px;
+  }
+
+  .reveal-card {
+    padding: 45px 18px;
+  }
+
+  .family-frame {
+    padding: 30px 15px;
+  }
+
+  .family-frame p {
+    font-size: 17px;
+  }
+
+  .family-frame h3 {
+    font-size: 20px;
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
