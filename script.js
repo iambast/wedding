@@ -332,27 +332,6 @@ function initializeWebsiteAnimations() {
   });
 
   // --------------------------------
-  // FAMILY FRAMES (Aakanshi, then Darshanabhilashi)
-  // --------------------------------
-
-  gsap.utils.toArray(".family-frame").forEach(frame => {
-
-    gsap.from(frame, {
-      y: 40,
-      opacity: 0,
-      scale: 0.97,
-      duration: 1.2,
-      ease: "power3.out",
-
-      scrollTrigger: {
-        trigger: frame,
-        start: "top 88%"
-      }
-    });
-
-  });
-
-  // --------------------------------
   // SLOW DRIFT OF GANESH JI WATERMARKS
   // --------------------------------
 
