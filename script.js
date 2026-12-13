@@ -2,7 +2,7 @@
 
 // ================================================
 // PAYAL & NEERAJ — WEDDING INVITATION
-// GSAP + SCROLLTRIGGER + MUSIC + CONFETTI
+// GSAP + SCROLLTRIGGER + MUSIC + CONFETTI + COUNTDOWN
 // ================================================
 
 const btn = document.getElementById("musicBtn");
@@ -12,17 +12,60 @@ const label = document.getElementById("musicLabel");
 const revealScreen = document.getElementById("revealScreen");
 const openButton = document.getElementById("openInvitation");
 
+const WEDDING_DATE = new Date("2027-01-24T19:00:00+05:30");
+
 let started = false;
 let invitationOpened = false;
+let fadeTimer = null;
+
+// ================================================
+// GSAP INITIALIZATION
+// ================================================
+
+const gsapAvailable =
+  typeof window.gsap !== "undefined" &&
+  typeof window.ScrollTrigger !== "undefined";
+
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+const canAnimate = gsapAvailable && !prefersReducedMotion;
+
+if (gsapAvailable) {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 // ================================================
 // MUSIC CONTROLS
 // ================================================
 
+function fadeAudioTo(target, duration = 1800) {
+  if (!audio) return;
+
+  clearInterval(fadeTimer);
+
+  const steps = 30;
+  const stepTime = duration / steps;
+  const delta = (target - audio.volume) / steps;
+
+  fadeTimer = setInterval(() => {
+    const next = audio.volume + delta;
+
+    if ((delta > 0 && next >= target) || (delta < 0 && next <= target)) {
+      audio.volume = target;
+      clearInterval(fadeTimer);
+    } else {
+      audio.volume = next;
+    }
+  }, stepTime);
+}
+
 async function startMusic() {
   if (!audio || !btn || !label) return;
 
   try {
+    audio.volume = 0;
     await audio.play();
 
     started = true;
@@ -30,6 +73,8 @@ async function startMusic() {
 
     btn.setAttribute("aria-label", "Pause wedding music");
     btn.classList.add("playing");
+
+    fadeAudioTo(0.7);
 
   } catch (error) {
     started = false;
@@ -45,6 +90,7 @@ async function startMusic() {
 function pauseMusic() {
   if (!audio || !btn || !label) return;
 
+  clearInterval(fadeTimer);
   audio.pause();
 
   started = false;
@@ -69,6 +115,7 @@ if (audio) {
     started = false;
 
     if (label) label.textContent = "Music unavailable";
+
     if (btn) {
       btn.classList.remove("playing");
       btn.setAttribute("aria-label", "Play wedding music");
@@ -76,35 +123,27 @@ if (audio) {
 
     console.error("Could not load assets/wedding-music.mp3");
   });
-
-  audio.addEventListener("ended", () => {
-    if (audio.loop) return;
-    pauseMusic();
-  });
 }
 
 // ================================================
-// GSAP INITIALIZATION
+// INVITATION OPENING (DOORS OPEN)
 // ================================================
 
-const gsapAvailable =
-  typeof window.gsap !== "undefined" &&
-  typeof window.ScrollTrigger !== "undefined";
+function finishReveal() {
+  revealScreen.classList.add("hidden");
+  document.body.classList.remove("invitation-locked");
 
-const prefersReducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-
-if (gsapAvailable) {
-  gsap.registerPlugin(ScrollTrigger);
+  if (gsapAvailable) {
+    ScrollTrigger.refresh();
+  }
 }
-
-// ================================================
-// INVITATION OPENING
-// ================================================
 
 if (openButton && revealScreen) {
-  openButton.addEventListener("click", async () => {
+
+  // Keep the reveal visible until the guest opens it.
+  document.body.classList.add("invitation-locked");
+
+  openButton.addEventListener("click", () => {
 
     if (invitationOpened) return;
 
@@ -117,27 +156,27 @@ if (openButton && revealScreen) {
     // Launch confetti.
     startConfetti();
 
-    // Smoothly reveal the main website.
-    if (gsapAvailable && !prefersReducedMotion) {
+    if (canAnimate) {
 
-      gsap.to(revealScreen, {
-        opacity: 0,
-        scale: 1.04,
-        duration: 1.25,
-        ease: "power3.inOut",
-        onComplete: () => {
-          revealScreen.classList.add("hidden");
-          revealScreen.style.display = "none";
-
-          initializeWebsiteAnimations();
-        }
+      const openTl = gsap.timeline({
+        defaults: { ease: "power3.inOut" },
+        onComplete: finishReveal
       });
+
+      openTl
+        .to(".reveal-card", {
+          opacity: 0,
+          scale: 0.9,
+          duration: 0.8,
+          ease: "power2.in"
+        })
+        .to(".door-left", { xPercent: -101, duration: 1.6 }, "-=0.2")
+        .to(".door-right", { xPercent: 101, duration: 1.6 }, "<")
+        .add(initializeWebsiteAnimations, "-=1.3");
 
     } else {
 
-      revealScreen.classList.add("hidden");
-      revealScreen.style.display = "none";
-
+      finishReveal();
       initializeWebsiteAnimations();
 
     }
@@ -151,63 +190,42 @@ if (openButton && revealScreen) {
 
 function initializeWebsiteAnimations() {
 
-  if (!gsapAvailable || prefersReducedMotion) {
-    return;
-  }
+  if (!canAnimate) return;
 
   // Avoid registering animations more than once.
   ScrollTrigger.getAll().forEach(trigger => trigger.kill());
 
+  // --------------------------------
+  // HERO ENTRANCE (the one big moment)
+  // --------------------------------
+
   const tl = gsap.timeline({
-    defaults: {
-      ease: "power3.out"
-    }
+    defaults: { ease: "power3.out" }
   });
 
-  // --------------------------------
-  // NAVIGATION
-  // --------------------------------
+  tl.from(".topbar", { y: -35, opacity: 0, duration: 1 });
 
-  tl.from(".topbar", {
-    y: -35,
-    opacity: 0,
-    duration: 1
-  });
+  tl.from(".hero-kicker", { y: 25, opacity: 0, duration: 0.9 }, "-=0.45");
 
-  // --------------------------------
-  // HERO CONTENT
-  // --------------------------------
+  tl.from(".ornament", { y: 20, opacity: 0, duration: 0.9 }, "-=0.55");
 
-  tl.from(".hero-kicker", {
-    y: 25,
-    opacity: 0,
-    duration: 0.9
-  }, "-=0.45");
-
-  tl.from(".ornament", {
-    y: 20,
-    opacity: 0,
-    duration: 0.9
-  }, "-=0.55");
-
-  tl.from(".ganesha", {
+  tl.from(".om", {
     scale: 0.6,
     opacity: 0,
     duration: 1.1,
     ease: "back.out(1.7)"
   }, "-=0.45");
 
-  tl.from(".hindi-title", {
-    y: 20,
+  tl.from(".ganesha-bg", {
+    scale: 0.85,
     opacity: 0,
-    duration: 0.8
-  }, "-=0.6");
+    duration: 1.8,
+    ease: "power2.out"
+  }, "-=1.2");
 
-  tl.from(".fine-line", {
-    scaleX: 0,
-    opacity: 0,
-    duration: 1
-  }, "-=0.45");
+  tl.from(".hindi-title", { y: 20, opacity: 0, duration: 0.8 }, "-=0.9");
+
+  tl.from(".fine-line", { scaleX: 0, opacity: 0, duration: 1 }, "-=0.45");
 
   tl.from(".hero h1", {
     y: 45,
@@ -216,96 +234,145 @@ function initializeWebsiteAnimations() {
     ease: "power4.out"
   }, "-=0.5");
 
-  tl.from(".names-hindi, .hero-copy", {
+  tl.from(".names-hindi, .hero-copy, .hero-date", {
     y: 25,
     opacity: 0,
     duration: 0.9,
-    stagger: 0.2
+    stagger: 0.18
   }, "-=0.6");
 
-  tl.from(".scroll-cue", {
-    y: 15,
-    opacity: 0,
-    duration: 0.8
-  }, "-=0.3");
+  tl.from(".scroll-cue", { y: 15, opacity: 0, duration: 0.8 }, "-=0.3");
 
   // --------------------------------
-  // HERO GLOW
+  // HERO GLOW + PARALLAX
   // --------------------------------
 
   gsap.to(".hero-glow", {
     scale: 1.15,
-    opacity: 0.8,
+    opacity: 0.75,
     duration: 4,
     repeat: -1,
     yoyo: true,
     ease: "sine.inOut"
   });
 
+  gsap.to(".hero .ganesha-bg", {
+    yPercent: 12,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: true
+    }
+  });
+
   // --------------------------------
   // SECTION REVEALS
+  // Each section's content glides in as one smooth, staggered group.
   // --------------------------------
 
-  const revealElements = [
-    ".section-label",
-    ".lotus",
-    ".intro h2",
-    ".intro > p",
-    ".signature",
-    ".card-frame",
-    ".venue-symbol",
-    ".venue h2",
-    ".venue-name",
-    ".venue > p",
-    ".map-link",
-    ".closing-ornament",
-    ".closing-hindi",
-    ".closing h2",
-    ".closing-date",
-    ".family-frame",
-    ".family-message"
-  ];
+  gsap.utils.toArray(".section").forEach(section => {
 
-  revealElements.forEach(selector => {
+    const items = Array.from(section.children).filter(
+      child => !child.classList.contains("section-art")
+    );
 
-    gsap.utils.toArray(selector).forEach(element => {
+    gsap.from(items, {
+      y: 40,
+      opacity: 0,
+      duration: 1.1,
+      ease: "power3.out",
+      stagger: 0.14,
 
-      gsap.from(element, {
-        y: 45,
-        opacity: 0,
-        duration: 1.1,
-        ease: "power3.out",
-
-        scrollTrigger: {
-          trigger: element,
-          start: "top 88%",
-          toggleActions: "play none none none"
-        }
-      });
-
+      scrollTrigger: {
+        trigger: section,
+        start: "top 72%",
+        toggleActions: "play none none none"
+      }
     });
 
   });
 
   // --------------------------------
-  // FAMILY NAMES STAGGER
+  // COUNTDOWN BOXES
   // --------------------------------
 
-  const familyNames = document.querySelector(".family-frame p");
+  gsap.from(".count-box", {
+    y: 30,
+    opacity: 0,
+    duration: 0.9,
+    stagger: 0.12,
+    ease: "back.out(1.4)",
 
-  if (familyNames) {
-    gsap.from(familyNames, {
-      y: 25,
+    scrollTrigger: {
+      trigger: ".countdown",
+      start: "top 90%"
+    }
+  });
+
+  // --------------------------------
+  // PROGRAMME TIMELINE
+  // --------------------------------
+
+  gsap.utils.toArray(".timeline-item").forEach(item => {
+
+    gsap.from(item, {
+      y: 36,
       opacity: 0,
-      duration: 1.1,
+      duration: 1,
       ease: "power3.out",
 
       scrollTrigger: {
-        trigger: familyNames,
-        start: "top 85%"
+        trigger: item,
+        start: "top 88%"
       }
     });
-  }
+
+  });
+
+  // --------------------------------
+  // FAMILY FRAMES (Aakanshi, then Darshanabhilashi)
+  // --------------------------------
+
+  gsap.utils.toArray(".family-frame").forEach(frame => {
+
+    gsap.from(frame, {
+      y: 40,
+      opacity: 0,
+      scale: 0.97,
+      duration: 1.2,
+      ease: "power3.out",
+
+      scrollTrigger: {
+        trigger: frame,
+        start: "top 88%"
+      }
+    });
+
+  });
+
+  // --------------------------------
+  // SLOW DRIFT OF GANESH JI WATERMARKS
+  // --------------------------------
+
+  gsap.utils.toArray(".section-art").forEach(art => {
+
+    gsap.fromTo(art, {
+      yPercent: -42
+    }, {
+      yPercent: -58,
+      ease: "none",
+
+      scrollTrigger: {
+        trigger: art.parentElement,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+
+  });
 
   // --------------------------------
   // DATE CARD HOVER
@@ -316,19 +383,11 @@ function initializeWebsiteAnimations() {
   if (dateCard) {
 
     dateCard.addEventListener("mouseenter", () => {
-      gsap.to(dateCard, {
-        y: -8,
-        duration: 0.4,
-        ease: "power2.out"
-      });
+      gsap.to(dateCard, { y: -8, duration: 0.4, ease: "power2.out" });
     });
 
     dateCard.addEventListener("mouseleave", () => {
-      gsap.to(dateCard, {
-        y: 0,
-        duration: 0.5,
-        ease: "power2.out"
-      });
+      gsap.to(dateCard, { y: 0, duration: 0.5, ease: "power2.out" });
     });
 
   }
@@ -344,11 +403,117 @@ function initializeWebsiteAnimations() {
 
     scrollTrigger: {
       trigger: "footer",
-      start: "top 95%"
+      start: "top 98%"
     }
   });
 
 }
+
+// ================================================
+// FLOATING GOLD DUST (HERO)
+// ================================================
+
+function createGoldDust() {
+
+  const host = document.querySelector(".hero-dust");
+
+  if (!host || !canAnimate) return;
+
+  const count = window.innerWidth < 600 ? 14 : 28;
+
+  for (let i = 0; i < count; i++) {
+
+    const dot = document.createElement("span");
+    const size = Math.random() * 3 + 2;
+
+    dot.style.width = size + "px";
+    dot.style.height = size + "px";
+    dot.style.left = Math.random() * 100 + "%";
+    dot.style.top = Math.random() * 100 + "%";
+    dot.style.opacity = Math.random() * 0.5 + 0.2;
+
+    host.appendChild(dot);
+
+    gsap.to(dot, {
+      y: -(Math.random() * 80 + 40),
+      x: Math.random() * 60 - 30,
+      opacity: 0.05,
+      duration: Math.random() * 4 + 4,
+      delay: Math.random() * 3,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+
+  }
+
+}
+
+// ================================================
+// COUNTDOWN
+// ================================================
+
+function startCountdown() {
+
+  const wrapper = document.getElementById("countdown");
+
+  if (!wrapper) return;
+
+  const units = {
+    days: wrapper.querySelector('[data-unit="days"]'),
+    hours: wrapper.querySelector('[data-unit="hours"]'),
+    minutes: wrapper.querySelector('[data-unit="minutes"]'),
+    seconds: wrapper.querySelector('[data-unit="seconds"]')
+  };
+
+  const pad = value => String(value).padStart(2, "0");
+
+  function tick() {
+
+    const diff = WEDDING_DATE.getTime() - Date.now();
+
+    if (diff <= 0) {
+      wrapper.innerHTML =
+        '<p class="lead" style="grid-column: 1 / -1;">Today is the day. शुभ विवाह!</p>';
+      clearInterval(timer);
+      return;
+    }
+
+    const totalSeconds = Math.floor(diff / 1000);
+
+    units.days.textContent = pad(Math.floor(totalSeconds / 86400));
+    units.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+    units.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+    units.seconds.textContent = pad(totalSeconds % 60);
+
+  }
+
+  const timer = setInterval(tick, 1000);
+  tick();
+
+}
+
+// ================================================
+// SCROLL PROGRESS BAR
+// ================================================
+
+function updateProgress() {
+
+  const bar = document.getElementById("progressBar");
+
+  if (!bar) return;
+
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+
+  bar.style.transform = "scaleX(" + Math.min(Math.max(progress, 0), 1) + ")";
+
+}
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
 
 // ================================================
 // GOLDEN CONFETTI
@@ -358,7 +523,7 @@ function startConfetti() {
 
   const canvas = document.getElementById("confettiCanvas");
 
-  if (!canvas) return;
+  if (!canvas || prefersReducedMotion) return;
 
   const ctx = canvas.getContext("2d");
 
@@ -367,13 +532,7 @@ function startConfetti() {
   let frame = 0;
   let animationFrame;
 
-  const colors = [
-    "#d4af67",
-    "#f7e7b7",
-    "#8b2925",
-    "#ffffff",
-    "#e8c77e"
-  ];
+  const colors = ["#d4af67", "#f7e7b7", "#8b2925", "#ffffff", "#e8c77e", "#e08a24"];
 
   let pieces = [];
 
@@ -384,26 +543,24 @@ function startConfetti() {
     canvas.width = window.innerWidth * dpr;
     canvas.height = window.innerHeight * dpr;
 
-    canvas.style.width = window.innerWidth + "px";
-    canvas.style.height = window.innerHeight + "px";
-
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   }
 
   function createPieces() {
 
-    const count = window.innerWidth < 600 ? 100 : 180;
+    const count = window.innerWidth < 600 ? 110 : 190;
 
     pieces = Array.from({ length: count }, () => ({
       x: Math.random() * window.innerWidth,
       y: -Math.random() * window.innerHeight,
-      size: Math.random() * 6 + 2,
+      size: Math.random() * 6 + 3,
       speed: Math.random() * 3 + 1.5,
       color: colors[Math.floor(Math.random() * colors.length)],
       rotation: Math.random() * 360,
       rotationSpeed: Math.random() * 4 - 2,
-      drift: Math.random() * 1.5 - 0.75
+      drift: Math.random() * 1.5 - 0.75,
+      round: Math.random() > 0.7
     }));
 
   }
@@ -411,14 +568,11 @@ function startConfetti() {
   resizeCanvas();
   createPieces();
 
+  window.addEventListener("resize", resizeCanvas);
+
   function animate() {
 
-    ctx.clearRect(
-      0,
-      0,
-      window.innerWidth,
-      window.innerHeight
-    );
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
     pieces.forEach(p => {
 
@@ -433,15 +587,15 @@ function startConfetti() {
 
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rotation * Math.PI / 180);
-
       ctx.fillStyle = p.color;
 
-      ctx.fillRect(
-        -p.size / 2,
-        -p.size / 2,
-        p.size,
-        p.size
-      );
+      if (p.round) {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      }
 
       ctx.restore();
 
@@ -454,18 +608,14 @@ function startConfetti() {
 
     frame++;
 
-    if (frame < 240) {
+    if (frame < 260) {
       animationFrame = requestAnimationFrame(animate);
     } else {
 
       cancelAnimationFrame(animationFrame);
+      window.removeEventListener("resize", resizeCanvas);
 
-      ctx.clearRect(
-        0,
-        0,
-        window.innerWidth,
-        window.innerHeight
-      );
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
     }
 
@@ -473,16 +623,12 @@ function startConfetti() {
 
   animate();
 
-  // Resize canvas safely while animation runs.
-  window.addEventListener("resize", resizeCanvas, { once: true });
-
 }
 
 // ================================================
 // INITIAL PAGE STATE
 // ================================================
 
-// Keep the invitation reveal visible until the user opens it.
-if (revealScreen) {
-  document.body.classList.add("invitation-locked");
-}
+startCountdown();
+createGoldDust();
+updateProgress();
